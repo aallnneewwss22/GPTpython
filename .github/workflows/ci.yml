@@ -10,6 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Install Qt system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libegl1 \
+            libgl1 \
+            libxkbcommon-x11-0
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -26,4 +34,6 @@ jobs:
         run: black --check .
 
       - name: Tests
+        env:
+          QT_QPA_PLATFORM: offscreen
         run: pytest
