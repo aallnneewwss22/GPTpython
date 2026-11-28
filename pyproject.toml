@@ -29,8 +29,5 @@ exclude = [
     "dist",
 ]
 
-[tool.ruff.lint.isort]
-known-first-party = ["gptpython"]
-
 [tool.black]
 line-length = 88
