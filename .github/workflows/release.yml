@@ -30,6 +30,16 @@ jobs:
           )
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Check changelog contains version
+        shell: bash
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          if ! grep -Eq "\\[${VERSION}\\]" CHANGELOG.md; then
+            echo "CHANGELOG.md does not contain [${VERSION}]"
+            exit 1
+          fi
+          echo "CHANGELOG.md contains [${VERSION}]"
+
       - name: Check if tag exists
         id: tag
         shell: bash
