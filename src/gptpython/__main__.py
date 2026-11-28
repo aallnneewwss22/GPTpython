@@ -1,4 +1,4 @@
-from .main import run
+from gptpython.main import run
 
 
 if __name__ == "__main__":
