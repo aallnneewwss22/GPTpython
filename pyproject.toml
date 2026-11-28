@@ -24,6 +24,10 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 88
+exclude = [
+    "build",
+    "dist",
+]
 
 [tool.black]
 line-length = 88
