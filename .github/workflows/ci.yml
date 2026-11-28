@@ -19,9 +19,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install .[dev]
 
-      - name: Ruff fix diff (temporary)
-        run: ruff check . --fix --diff
-        
       - name: Ruff
         run: ruff check .
 
