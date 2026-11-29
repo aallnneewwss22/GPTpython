@@ -6,6 +6,14 @@ Projet Python expérimental.
 
 0.1.0
 
+## Installation
+
+### Windows
+
+A Windows installation guide is available here:
+
+[Windows installation guide](docs/windows-installation.md)
+
 ## Développement
 
 Le projet suit :
