@@ -75,7 +75,13 @@ GPTpython uses PySide6. A separate Qt installation is not required for the stand
 
 ## Running GPTpython
 
-The project is currently under active development. The exact user-facing launch command will be documented here once the application entry point is finalized.
+After installation, start the application from PowerShell with:
+
+```powershell
+python -m gptpython
+```
+
+This launches the GPTpython graphical interface.
 
 ## Running tests
 
