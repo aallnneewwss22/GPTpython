@@ -27,6 +27,12 @@ jobs:
       - name: Validate artifacts
         run: twine check dist/*
 
+      - name: Test wheel installation
+        run: |
+          python -m venv test-env
+          test-env/bin/python -m pip install dist/*.whl
+          test-env/bin/python -c "import gptpython"
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
