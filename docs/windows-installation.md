@@ -1,94 +1,72 @@
-# Installing GPTpython on Windows
+# Installation sous Windows
 
-This guide explains how to install GPTpython on a Windows machine.
+Ce guide explique comment installer GPTpython sur un PC Windows.
 
-## Prerequisites
+## Prérequis
 
-### Python
+- Windows 10 ou Windows 11
+- Python 3.11 ou supérieur
+- Git (recommandé)
 
-Install Python 3.12 or newer from the official Python website.
-
-Verify the installation from PowerShell:
+Vérifier les installations :
 
 ```powershell
 python --version
-```
-
-### Git
-
-Install Git for Windows.
-
-Verify the installation:
-
-```powershell
 git --version
 ```
 
-## Clone the repository
-
-Open PowerShell and run:
+## Télécharger le projet
 
 ```powershell
 git clone https://github.com/aallnneewwss22/GPTpython.git
 cd GPTpython
 ```
 
-## Create a virtual environment
-
-Create a dedicated Python environment:
+## Créer un environnement virtuel
 
 ```powershell
 python -m venv .venv
 ```
 
-Activate it:
+Activation PowerShell :
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks script execution, adjust the execution policy according to your Windows security settings.
+Si PowerShell bloque l'exécution des scripts :
 
-## Install GPTpython
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
 
-Upgrade pip:
+## Installer GPTpython
 
 ```powershell
 python -m pip install --upgrade pip
+pip install -e .
 ```
 
-Install the application:
+Pour le développement :
 
 ```powershell
-pip install .
+pip install -e ".[dev]"
 ```
 
-For development work, install development dependencies:
-
-```powershell
-pip install .[dev]
-```
-
-## Qt dependencies
-
-GPTpython uses PySide6. A separate Qt installation is not required for the standard Python installation path because the required Qt packages are installed through Python dependencies.
-
-## Running GPTpython
-
-After installation, start the application from PowerShell with:
+## Premier lancement
 
 ```powershell
 python -m gptpython
 ```
 
-This launches the GPTpython graphical interface.
+ou, si l'entrée console est disponible :
 
-## Running tests
+```powershell
+gptpython
+```
 
-For development installations:
+## Tests
 
 ```powershell
 pytest
 ```
-
-The GitHub Actions workflow also validates the project on Windows automatically.
