@@ -1,4 +1,4 @@
-# Architecture GPTpython
+# Architecture de GPTpython
 
 ## Organisation
 
