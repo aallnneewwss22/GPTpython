@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-project_root = Path(SPECPATH).parent.parent
+project_root = Path(SPECPATH).parent
 src_path = project_root / "src"
 entry_point = src_path / "gptpython" / "__main__.py"
 
