@@ -1,6 +1,10 @@
-# Installation sous Windows
+# Préparation Windows pour GPTpython
 
-Ce guide explique comment installer GPTpython sur un PC Windows.
+Ce guide explique comment préparer un environnement Windows pour utiliser ou développer GPTpython.
+
+L'installation officielle d'une version publiée se fait depuis une GitHub Release :
+
+[Installation depuis une GitHub Release](github-release-installation.md)
 
 ## Prérequis
 
@@ -15,14 +19,9 @@ python --version
 git --version
 ```
 
-## Télécharger le projet
+## Préparer un environnement virtuel
 
-```powershell
-git clone https://github.com/aallnneewwss22/GPTpython.git
-cd GPTpython
-```
-
-## Créer un environnement virtuel
+Créer un environnement :
 
 ```powershell
 python -m venv .venv
@@ -40,14 +39,23 @@ Si PowerShell bloque l'exécution des scripts :
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-## Installer GPTpython
+## Installation pour le développement
+
+Après avoir cloné le dépôt :
+
+```powershell
+git clone https://github.com/aallnneewwss22/GPTpython.git
+cd GPTpython
+```
+
+Installer en mode développement :
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -e .
 ```
 
-Pour le développement :
+Pour les dépendances de développement :
 
 ```powershell
 pip install -e ".[dev]"
@@ -59,7 +67,7 @@ pip install -e ".[dev]"
 python -m gptpython
 ```
 
-ou, si l'entrée console est disponible :
+ou :
 
 ```powershell
 gptpython

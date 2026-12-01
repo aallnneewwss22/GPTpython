@@ -10,17 +10,15 @@ Projet Python expérimental.
 
 ### Installation
 
-Consultez le guide d'installation Windows :
+GPTpython est distribué via les GitHub Releases.
 
-[Guide d'installation Windows](docs/windows-installation.md)
+Pour installer une version publiée :
 
-Installation locale :
+[Installation depuis une GitHub Release](docs/github-release-installation.md)
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -e .
-```
+Pour les utilisateurs Windows qui souhaitent préparer leur environnement :
+
+[Guide Windows](docs/windows-installation.md)
 
 ### Premier lancement
 
@@ -36,7 +34,8 @@ gptpython
 
 ## Documentation
 
-- [Installation Windows](docs/windows-installation.md)
+- [Installation depuis une GitHub Release](docs/github-release-installation.md)
+- [Guide Windows](docs/windows-installation.md)
 - [Guide de développement](docs/development.md)
 
 ## Développement
@@ -57,7 +56,3 @@ pytest
 ## Application
 
 Capture d'écran à venir lorsque l'interface Qt sera stabilisée.
-
-## Installation PyPI
-
-À venir après la première publication officielle.
