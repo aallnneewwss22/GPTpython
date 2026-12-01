@@ -1,33 +1,33 @@
-# Release workflow
+# Workflow de publication
 
-This document describes the current release preparation process for GPTpython.
+Ce document décrit le processus actuel de préparation d'une publication pour GPTpython.
 
-## Building release artifacts locally
+## Génération locale des artefacts de publication
 
-Install the build tool:
+Installer l'outil de construction :
 
 ```powershell
 python -m pip install build
 ```
 
-Build the package:
+Construire le paquet :
 
 ```powershell
 python -m build
 ```
 
-The generated artifacts are placed in `dist/`.
+Les artefacts générés sont placés dans `dist/`.
 
 ## GitHub Actions
 
-The release workflow builds the package when a version tag is pushed:
+Le workflow de publication construit le paquet lorsqu'un tag de version est envoyé :
 
 ```text
 v*
 ```
 
-It can also be started manually from GitHub Actions.
+Il peut également être lancé manuellement depuis GitHub Actions.
 
-## Publishing
+## Publication
 
-Publishing to PyPI is intentionally not automated yet. A future release step can add trusted publishing or another secure publishing mechanism.
+La publication sur PyPI n'est volontairement pas automatisée pour le moment. Une future étape de release pourra ajouter une publication sécurisée via Trusted Publishing ou un autre mécanisme adapté.
