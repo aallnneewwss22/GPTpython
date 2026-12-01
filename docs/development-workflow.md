@@ -1,6 +1,6 @@
-# Development workflow
+# Flux de développement
 
-## Branching strategy
+## Stratégie de branches
 
 Le développement se fait sur des branches dédiées créées depuis `main`.
 
@@ -21,6 +21,6 @@ Chaque évolution doit :
 - passer les vérifications automatiques disponibles ;
 - être relue avant fusion dans `main`.
 
-## Releases
+## Versions
 
-Les versions sont préparées après validation des changements sur `main` conformément au document de versioning.
+Les versions sont préparées après validation des changements sur `main` conformément au document de versionnement.
