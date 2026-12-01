@@ -1,4 +1,4 @@
-# Production workflow
+# Processus de production
 
 ## Objectif
 
@@ -12,7 +12,7 @@ Le projet distingue trois notions :
 - **Tag Git SemVer** : identifie un état précis du dépôt correspondant à une version applicative.
 - **GitHub Release** : représente une publication destinée aux utilisateurs, associée à un tag.
 
-Une modification documentaire ou interne reste donc parfaitement traçable dans Git sans provoquer automatiquement une nouvelle release.
+Une modification documentaire ou interne reste donc parfaitement traçable dans Git sans provoquer automatiquement une nouvelle version.
 
 ## Cycle de livraison
 
@@ -34,7 +34,7 @@ GitHub Release
 artefact livrable
 ```
 
-## Règles de release
+## Règles de publication
 
 Une GitHub Release est créée uniquement lorsqu'un tag SemVer est créé.
 
@@ -42,7 +42,7 @@ Exemples :
 
 - nouvelle fonctionnalité : `v0.2.0`
 - correction de bug : `v0.1.1`
-- documentation seule : pas de nouvelle release
+- documentation seule : pas de nouvelle version
 
 ## Version de production
 
@@ -64,7 +64,7 @@ pip install -e .
 
 ## Validation avant livraison
 
-Avant toute release :
+Avant toute publication :
 
 - les tests doivent passer ;
 - la CI doit être verte ;
@@ -85,5 +85,5 @@ augmentation de version
  ↓
 tag
  ↓
-release corrective
+publication corrective
 ```
