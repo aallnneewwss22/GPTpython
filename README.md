@@ -14,11 +14,11 @@ GPTpython est distribué via les GitHub Releases.
 
 Pour installer une version publiée :
 
-[Installation depuis une GitHub Release](docs/github-release-installation.md)
+[Installation](docs/installation.md)
 
 Pour les utilisateurs Windows qui souhaitent préparer leur environnement :
 
-[Guide Windows](docs/windows-installation.md)
+[Guide Windows](docs/windows.md)
 
 ### Premier lancement
 
@@ -34,8 +34,8 @@ gptpython
 
 ## Documentation
 
-- [Installation depuis une GitHub Release](docs/github-release-installation.md)
-- [Guide Windows](docs/windows-installation.md)
+- [Installation](docs/installation.md)
+- [Guide Windows](docs/windows.md)
 - [Guide de développement](docs/development.md)
 
 ## Développement

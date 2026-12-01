@@ -1,4 +1,4 @@
-# Installation depuis une GitHub Release
+# Installation de GPTpython
 
 ## Objectif
 

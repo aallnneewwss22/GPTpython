@@ -1,32 +1,80 @@
-# Windows compatibility
+# Préparation Windows pour GPTpython
 
-GPTpython is tested on Windows through GitHub Actions using the `windows-latest` runner.
+Ce guide explique comment préparer un environnement Windows pour utiliser ou développer GPTpython.
 
-## Requirements
+L'installation officielle d'une version publiée se fait depuis une GitHub Release :
 
-- Windows 10 or later
-- Python 3.12
-- Git
+[Installation](installation.md)
 
-## Installation
+## Prérequis
 
-Clone the repository and install development dependencies:
+- Windows 10 ou Windows 11
+- Python 3.11 ou supérieur
+- Git (recommandé)
+
+Vérifier les installations :
+
+```powershell
+python --version
+git --version
+```
+
+## Préparer un environnement virtuel
+
+Créer un environnement :
+
+```powershell
+python -m venv .venv
+```
+
+Activation PowerShell :
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Si PowerShell bloque l'exécution des scripts :
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+## Installation pour le développement
+
+Après avoir cloné le dépôt :
+
+```powershell
+git clone https://github.com/aallnneewwss22/GPTpython.git
+cd GPTpython
+```
+
+Installer en mode développement :
 
 ```powershell
 python -m pip install --upgrade pip
-pip install .[dev]
+pip install -e .
 ```
 
-## Running tests
-
-Run the quality checks locally:
+Pour les dépendances de développement :
 
 ```powershell
-ruff check .
-black --check .
-pytest
+pip install -e ".[dev]"
 ```
 
-## Notes
+## Premier lancement
 
-The CI pipeline validates the project on both Linux and Windows to detect platform-specific issues early.
+```powershell
+python -m gptpython
+```
+
+ou :
+
+```powershell
+gptpython
+```
+
+## Tests
+
+```powershell
+pytest
+```
