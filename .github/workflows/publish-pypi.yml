@@ -1,7 +1,8 @@
 name: Publish to PyPI
 
 on:
-  workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   id-token: write
@@ -9,7 +10,6 @@ permissions:
 
 jobs:
   publish:
-    if: false
     name: Publish package to PyPI
     runs-on: ubuntu-latest
 
