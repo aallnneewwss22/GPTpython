@@ -6,13 +6,13 @@ Projet Python expérimental.
 
 0.1.0
 
-## Quick Start
+## Démarrage rapide
 
 ### Installation
 
 Consultez le guide d'installation Windows :
 
-[Windows installation guide](docs/windows-installation.md)
+[Guide d'installation Windows](docs/windows-installation.md)
 
 Installation locale :
 
