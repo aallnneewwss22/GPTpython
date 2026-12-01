@@ -3,15 +3,21 @@
 from pathlib import Path
 
 project_root = Path(SPECPATH).parent.parent
-entry_point = project_root / "src" / "gptpython" / "__main__.py"
+src_path = project_root / "src"
+entry_point = src_path / "gptpython" / "__main__.py"
+
+if not entry_point.exists():
+    raise FileNotFoundError(f"PyInstaller entry point not found: {entry_point}")
 
 
 a = Analysis(
     [str(entry_point)],
-    pathex=[str(project_root / "src")],
+    pathex=[str(src_path)],
     binaries=[],
     datas=[],
-    hiddenimports=['PySide6'],
+    hiddenimports=[
+        "PySide6",
+    ],
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
@@ -27,7 +33,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='GPTpython',
+    name="GPTpython",
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
