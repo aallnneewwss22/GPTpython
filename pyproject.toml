@@ -6,7 +6,21 @@ build-backend = "setuptools.build_meta"
 name = "gptpython"
 version = "0.1.0"
 description = "GPTpython Qt application"
+readme = "README.md"
 requires-python = ">=3.12"
+authors = [
+    { name = "aallnneewwss22" },
+]
+license = { text = "MIT" }
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
 dependencies = [
     "PySide6>=6.8",
 ]
@@ -14,6 +28,8 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/aallnneewwss22/GPTpython"
 Repository = "https://github.com/aallnneewwss22/GPTpython"
+Issues = "https://github.com/aallnneewwss22/GPTpython/issues"
+Changelog = "https://github.com/aallnneewwss22/GPTpython/releases"
 
 [project.optional-dependencies]
 dev = [
@@ -22,6 +38,7 @@ dev = [
     "ruff>=0.9",
     "black>=24",
     "build>=1.2",
+    "twine>=6",
 ]
 
 [tool.pytest.ini_options]
