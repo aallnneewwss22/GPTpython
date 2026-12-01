@@ -1,37 +1,37 @@
-# Packaging GPTpython
+# Empaquetage de GPTpython
 
-This document describes the current packaging status of GPTpython and the steps used to validate a distributable Python package.
+Ce document décrit l'état actuel de l'empaquetage de GPTpython ainsi que les étapes utilisées pour valider un paquet Python distribuable.
 
-## Building the package
+## Construction du paquet
 
-Install the development dependencies:
+Installer les dépendances de développement :
 
 ```powershell
 pip install .[dev]
 ```
 
-Build the package artifacts:
+Générer les artefacts du paquet :
 
 ```powershell
 python -m build
 ```
 
-The generated files are created in the `dist/` directory.
+Les fichiers générés sont placés dans le répertoire `dist/`.
 
-## Installing the local package
+## Installation locale
 
-A local installation can be tested with:
+Une installation locale peut être testée avec :
 
 ```powershell
 pip install .
 ```
 
-The application can then be started with:
+L'application peut ensuite être lancée avec :
 
 ```powershell
 python -m gptpython
 ```
 
-## Current status
+## État actuel
 
-The project is prepared for Python package distribution. Publishing to PyPI will be handled separately after finalizing release metadata and the release workflow.
+Le projet est préparé pour une distribution sous forme de paquet Python. La publication sur PyPI sera traitée séparément après finalisation des métadonnées de publication et du workflow de release.
