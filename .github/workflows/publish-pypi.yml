@@ -1,35 +1,11 @@
-name: Publish to PyPI
+# PyPI publication disabled
 
-on:
-  release:
-    types: [published]
+This workflow is intentionally disabled.
 
-permissions:
-  id-token: write
-  contents: read
+GPTpython is currently distributed through GitHub Releases only.
 
-jobs:
-  publish:
-    if: ${{ !contains(github.event.release.tag_name, '-test') }}
-    name: Publish package to PyPI
-    runs-on: ubuntu-latest
+The package build and release process remains available through:
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+- `.github/workflows/release.yml`
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.x"
-
-      - name: Install build tools
-        run: |
-          python -m pip install --upgrade pip
-          pip install build
-
-      - name: Build distributions
-        run: python -m build
-
-      - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+Future PyPI publication can be restored here if the project distribution strategy changes.
