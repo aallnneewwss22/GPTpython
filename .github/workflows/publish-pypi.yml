@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   publish:
+    if: ${{ !contains(github.event.release.tag_name, '-test') }}
     name: Publish package to PyPI
     runs-on: ubuntu-latest
 
