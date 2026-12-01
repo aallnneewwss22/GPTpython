@@ -33,7 +33,14 @@ Depuis PR27, GitHub Actions automatise la génération :
 - compilation Inno Setup ;
 - publication des artefacts.
 
-Cette base permettra l'ajout ultérieur de la publication automatique dans les GitHub Releases.
+## Publication GitHub Release
+
+Depuis PR28, lors de la création d'un tag `v*`, le pipeline publie automatiquement :
+
+- le fichier d'installation Windows `.exe` ;
+- les fichiers de distribution Python associés ;
+
+dans les assets de la GitHub Release correspondante.
 
 ## Évolution future
 
