@@ -35,7 +35,7 @@ jobs:
 
       - name: Build executable
         run: |
-          pyinstaller packaging/gptpython.spec
+          pyinstaller --clean --noconfirm .\packaging\gptpython.spec
 
       - name: Upload executable artifact
         uses: actions/upload-artifact@v4
