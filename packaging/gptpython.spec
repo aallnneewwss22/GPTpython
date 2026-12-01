@@ -2,12 +2,13 @@
 
 from pathlib import Path
 
-project_root = Path(SPECPATH).parent
+project_root = Path(SPECPATH).parent.parent
+entry_point = project_root / "src" / "gptpython" / "__main__.py"
 
 
 a = Analysis(
-    ['src/gptpython/__main__.py'],
-    pathex=['src'],
+    [str(entry_point)],
+    pathex=[str(project_root / "src")],
     binaries=[],
     datas=[],
     hiddenimports=['PySide6'],
