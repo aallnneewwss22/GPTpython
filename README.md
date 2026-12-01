@@ -16,9 +16,11 @@ Pour installer une version publiée :
 
 [Installation](docs/installation.md)
 
-Pour les utilisateurs Windows qui souhaitent préparer leur environnement :
+Pour les utilisateurs Windows :
 
 [Guide Windows](docs/windows.md)
+
+Un installeur Windows basé sur Inno Setup est en préparation. La documentation technique est disponible dans [Installation Windows](docs/windows-installation.md).
 
 ### Premier lancement
 
@@ -36,6 +38,7 @@ gptpython
 
 - [Installation](docs/installation.md)
 - [Guide Windows](docs/windows.md)
+- [Installation Windows](docs/windows-installation.md)
 - [Guide de développement](docs/development.md)
 
 ## Développement
