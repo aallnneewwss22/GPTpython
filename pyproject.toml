@@ -37,6 +37,7 @@ dev = [
     "black>=24",
     "build>=1.2",
     "twine>=5",
+    "pyinstaller>=6.0",
 ]
 
 [tool.pytest.ini_options]
