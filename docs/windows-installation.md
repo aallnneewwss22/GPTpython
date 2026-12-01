@@ -13,7 +13,7 @@ L'installeur est basé sur Inno Setup afin de fournir :
 - un raccourci dans le menu Démarrer ;
 - une base compatible avec l'ajout futur d'un Python embarqué.
 
-## Génération
+## Génération locale
 
 Le script source est :
 
@@ -21,7 +21,19 @@ Le script source est :
 installer/GPTpython.iss
 ```
 
-La génération consiste à compiler ce script avec Inno Setup.
+La génération locale consiste à compiler ce script avec Inno Setup.
+
+## Génération automatique CI/CD
+
+Depuis PR27, GitHub Actions automatise la génération :
+
+- déclenchement manuel ou sur tag `v*` ;
+- compilation sur `windows-latest` ;
+- construction du package Python ;
+- compilation Inno Setup ;
+- publication des artefacts.
+
+Cette base permettra l'ajout ultérieur de la publication automatique dans les GitHub Releases.
 
 ## Évolution future
 
