@@ -1,33 +1,47 @@
-# Workflow de publication
+# Publication de GPTpython
 
-Ce document décrit le processus actuel de préparation d'une publication pour GPTpython.
+## Principe
 
-## Génération locale des artefacts de publication
+La publication officielle est centralisée dans le workflow
+`.github/workflows/windows-installer.yml`. C'est le seul workflow qui crée ou
+met à jour une GitHub Release et qui y attache les distributions Python et
+l'installeur Windows.
 
-Installer l'outil de construction :
+Le workflow `.github/workflows/package.yml` reste un contrôle de construction
+du paquet sur les pull requests et peut être lancé manuellement. Il ne se
+déclenche pas sur les tags et ne publie aucune Release.
 
-```powershell
-python -m pip install build
-```
+## Préparer une version
 
-Construire le paquet :
+1. Mettre à jour la version dans `pyproject.toml` dans une branche dédiée.
+2. Mettre à jour les références de version explicites de la documentation si
+   nécessaire.
+3. Ouvrir une pull request vers `main`, puis la fusionner après validation.
+4. Depuis le commit validé de `main`, créer et pousser un tag au format
+   `vMAJOR.MINOR.PATCH`, par exemple `v0.2.0`.
 
-```powershell
-python -m build
-```
+La création du tag reste une action manuelle. Aucun workflow ne modifie
+automatiquement le numéro de version, ne crée de tag ou ne pousse de commit.
 
-Les artefacts générés sont placés dans `dist/`.
+## Publication automatisée
 
-## GitHub Actions
+Le tag déclenche le workflow Windows Installer, qui :
 
-Le workflow de publication construit le paquet lorsqu'un tag de version est envoyé :
+1. compare la version du tag à celle de `pyproject.toml` et échoue en cas
+   de différence ;
+2. construit les distributions Python (wheel et sdist) ;
+3. vérifie les distributions avec `twine check` ;
+4. construit l'exécutable autonome avec PyInstaller ;
+5. compile l'installeur Windows avec Inno Setup ;
+6. vérifie la présence des fichiers attendus et téléverse les artefacts ;
+7. crée ou met à jour une seule GitHub Release et y attache l'installeur ainsi
+   que les distributions Python.
 
-```text
-v*
-```
+La publication est réalisée dans un job distinct, avec la permission
+`contents: write` limitée à ce job. Une exécution sur `main`, une pull request
+ou un lancement manuel construit les artefacts sans publier de GitHub Release.
 
-Il peut également être lancé manuellement depuis GitHub Actions.
+## PyPI
 
-## Publication
-
-La publication sur PyPI n'est volontairement pas automatisée pour le moment. Une future étape de release pourra ajouter une publication sécurisée via Trusted Publishing ou un autre mécanisme adapté.
+La publication sur PyPI reste désactivée. GPTpython est distribué via les
+assets des GitHub Releases.

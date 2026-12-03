@@ -2,9 +2,6 @@ name: Package
 
 on:
   pull_request:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 jobs:

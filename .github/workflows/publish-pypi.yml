@@ -4,8 +4,8 @@ This workflow is intentionally disabled.
 
 GPTpython is currently distributed through GitHub Releases only.
 
-The package build and release process remains available through:
+The package build and release process is centralized in:
 
-- `.github/workflows/release.yml`
+- `.github/workflows/windows-installer.yml`
 
 Future PyPI publication can be restored here if the project distribution strategy changes.
