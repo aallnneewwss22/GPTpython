@@ -12,6 +12,8 @@ on:
       - "README.md"
       - "docs/windows-installation.md"
   push:
+    branches:
+      - main
     tags:
       - "v*"
 
