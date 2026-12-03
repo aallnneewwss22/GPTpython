@@ -20,7 +20,9 @@ Pour les utilisateurs Windows :
 
 [Guide Windows](docs/windows.md)
 
-Un installeur Windows basé sur Inno Setup est en préparation. La documentation technique est disponible dans [Installation Windows](docs/windows-installation.md).
+Un installeur Windows autonome basé sur PyInstaller et Inno Setup est généré
+par le pipeline GitHub Actions. La documentation technique est disponible dans
+[Installation Windows](docs/windows-installation.md).
 
 ### Premier lancement
 

@@ -2,46 +2,86 @@
 
 ## Objectif
 
-Cette documentation décrit l'architecture prévue pour la distribution Windows de GPTpython.
+GPTpython est distribué sous Windows sous la forme d'un installeur graphique
+Inno Setup. L'application est préalablement empaquetée par PyInstaller avec son
+interpréteur Python et ses dépendances : l'utilisateur final n'a donc pas besoin
+d'installer Python.
 
-## Choix d'architecture
+La distribution cible Windows 10 et Windows 11 en 64 bits.
 
-L'installeur est basé sur Inno Setup afin de fournir :
+## Fonctionnalités de l'installeur
 
-- une installation standard dans `%ProgramFiles%` ;
-- une désinstallation propre ;
+L'installeur fournit :
+
+- une installation par défaut dans `%ProgramFiles%\GPTpython` ;
+- l'installation de l'exécutable autonome `GPTpython.exe` ;
 - un raccourci dans le menu Démarrer ;
-- une base compatible avec l'ajout futur d'un Python embarqué.
+- la création facultative d'un raccourci sur le Bureau ;
+- une proposition de lancement de GPTpython à la fin de l'installation ;
+- une désinstallation gérée par Inno Setup.
+
+Les fichiers installés par l'application sont supprimés lors de la désinstallation.
+Les données personnelles créées ultérieurement par l'application ne doivent pas
+être stockées dans le répertoire d'installation.
 
 ## Génération locale
 
-Le script source est :
+Prérequis pour construire l'installeur :
 
-```
-installer/GPTpython.iss
+- Windows 10 ou Windows 11 64 bits ;
+- Python 3.12 ;
+- Inno Setup 6.
+
+Depuis la racine du dépôt, installer les dépendances de développement :
+
+```powershell
+python -m pip install -e ".[dev]"
 ```
 
-La génération locale consiste à compiler ce script avec Inno Setup.
+Construire l'exécutable autonome à partir de la spécification versionnée :
+
+```powershell
+python -m PyInstaller --noconfirm --clean packaging/gptpython.spec
+```
+
+Le résultat attendu est `dist/GPTpython.exe`. Compiler ensuite l'installeur :
+
+```powershell
+iscc /DAppVersion=0.1.0 installer/GPTpython.iss
+```
+
+Le résultat est généré dans `Output/GPTpython-installer.exe`.
+La version passée à Inno Setup doit correspondre à celle déclarée dans
+`pyproject.toml`.
 
 ## Génération automatique CI/CD
 
-Depuis PR27, GitHub Actions automatise la génération :
+Le workflow `.github/workflows/windows-installer.yml` s'exécute :
 
-- déclenchement manuel ou sur tag `v*` ;
-- compilation sur `windows-latest` ;
-- construction du package Python ;
-- compilation Inno Setup ;
-- publication des artefacts.
+- à la demande (`workflow_dispatch`) ;
+- sur les pull requests qui modifient les sources, la configuration de packaging,
+  l'installeur ou cette documentation ;
+- lors de la publication d'un tag `v*`.
 
-## Publication GitHub Release
+Le pipeline Windows :
 
-Depuis PR28, lors de la création d'un tag `v*`, le pipeline publie automatiquement :
+1. installe Python 3.12, l'application et les outils de développement ;
+2. construit les distributions Python (wheel et sdist) ;
+3. construit l'exécutable autonome avec PyInstaller ;
+4. vérifie la présence de l'exécutable ;
+5. compile l'installeur avec Inno Setup ;
+6. vérifie la présence de l'installeur final.
 
-- le fichier d'installation Windows `.exe` ;
-- les fichiers de distribution Python associés ;
+Sur un tag de release, le workflow vérifie également que la version du tag
+correspond à celle de `pyproject.toml`, puis publie l'installeur et les
+distributions Python dans les assets de la GitHub Release.
 
-dans les assets de la GitHub Release correspondante.
+## Architecture
 
-## Évolution future
+- `packaging/gptpython.spec` : définition du bundle PyInstaller ;
+- `installer/GPTpython.iss` : installation, raccourcis et désinstallation Inno Setup ;
+- `.github/workflows/windows-installer.yml` : construction et validation automatisées.
 
-Une future version pourra intégrer un runtime Python complet afin de permettre une installation sans prérequis Python externe (voir PR29).
+Le runtime Python et les dépendances Qt sont fournis par le bundle PyInstaller.
+L'ajout futur d'un runtime Python distinct ne sera nécessaire que si l'architecture
+de packaging évolue.
