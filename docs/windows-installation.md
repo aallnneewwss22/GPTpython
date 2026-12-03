@@ -13,7 +13,7 @@ La distribution cible Windows 10 et Windows 11 en 64 bits.
 
 L'installeur fournit :
 
-- une installation par défaut dans `%ProgramFiles%\GPTpython` ;
+- une installation par défaut dans `%ProgramFiles%\\GPTpython` ;
 - l'installation de l'exécutable autonome `GPTpython.exe` ;
 - un raccourci dans le menu Démarrer ;
 - la création facultative d'un raccourci sur le Bureau ;
@@ -56,31 +56,34 @@ La version passée à Inno Setup doit correspondre à celle déclarée dans
 
 ## Génération automatique CI/CD
 
-Le workflow `.github/workflows/windows-installer.yml` s'exécute :
+Le workflow unique de construction et de publication
+`.github/workflows/windows-installer.yml` s'exécute :
 
 - à la demande (`workflow_dispatch`) ;
 - sur les pull requests qui modifient les sources, la configuration de packaging,
-  l'installeur ou cette documentation ;
+  l'installeur ou la documentation de release ;
+- après chaque push sur `main` ;
 - lors de la publication d'un tag `v*`.
 
-Le pipeline Windows :
+Le pipeline construit les distributions Python, les valide avec `twine check`,
+construit l'exécutable autonome avec PyInstaller, puis compile l'installeur
+avec Inno Setup. Il vérifie la présence des fichiers attendus et téléverse
+l'ensemble comme artefact GitHub Actions.
 
-1. installe Python 3.12, l'application et les outils de développement ;
-2. construit les distributions Python (wheel et sdist) ;
-3. construit l'exécutable autonome avec PyInstaller ;
-4. vérifie la présence de l'exécutable ;
-5. compile l'installeur avec Inno Setup ;
-6. vérifie la présence de l'installeur final.
+Sur un tag de release, il vérifie d'abord que la version du tag correspond à
+celle de `pyproject.toml`. Après la réussite de la construction, un job séparé
+crée ou met à jour l'unique GitHub Release et y attache l'installeur ainsi que
+les distributions Python.
 
-Sur un tag de release, le workflow vérifie également que la version du tag
-correspond à celle de `pyproject.toml`, puis publie l'installeur et les
-distributions Python dans les assets de la GitHub Release.
+Les exécutions sur `main`, les pull requests et les lancements manuels ne
+créent ni ne modifient de GitHub Release. La création des tags reste manuelle.
 
 ## Architecture
 
 - `packaging/gptpython.spec` : définition du bundle PyInstaller ;
 - `installer/GPTpython.iss` : installation, raccourcis et désinstallation Inno Setup ;
-- `.github/workflows/windows-installer.yml` : construction et validation automatisées.
+- `.github/workflows/windows-installer.yml` : construction, validation et publication centralisées ;
+- `.github/workflows/package.yml` : contrôle complémentaire du paquet Python sur les pull requests et en lancement manuel.
 
 Le runtime Python et les dépendances Qt sont fournis par le bundle PyInstaller.
 L'ajout futur d'un runtime Python distinct ne sera nécessaire que si l'architecture
