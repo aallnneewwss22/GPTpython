@@ -3,7 +3,7 @@
 
 #define AppName "GPTpython"
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+#define AppVersion "0.1.0"
 #endif
 #define Publisher "aallnneewwss22"
 #define AppExeName "GPTpython.exe"
@@ -17,9 +17,10 @@ DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
+ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 UninstallDisplayIcon={app}\{#AppExeName}
-OutputDir=Output
+OutputDir=..\Output
 OutputBaseFilename=GPTpython-installer
 Compression=lzma2
 SolidCompression=yes
