@@ -65,15 +65,18 @@ finally {
         if ($uninstallProcess.ExitCode -ne 0) {
             throw "Uninstaller exited with code $($uninstallProcess.ExitCode)."
         }
+
+        if (Test-Path $executable) {
+            throw "GPTpython.exe still exists after uninstall."
+        }
+        if (Test-Path $uninstaller) {
+            throw "The Inno Setup uninstaller still exists after uninstall."
+        }
     }
 
     if (Test-Path $installDir) {
         Remove-Item -LiteralPath $installDir -Recurse -Force
     }
-}
-
-if (Test-Path $installDir) {
-    throw "Installation directory still exists after cleanup: $installDir"
 }
 
 Write-Host "Installer smoke test passed: install, launch, and uninstall."
