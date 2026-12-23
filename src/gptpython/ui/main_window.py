@@ -1,9 +1,30 @@
-from PySide6.QtWidgets import QLabel, QMainWindow
+from pathlib import Path
+
+from PySide6.QtCore import QFile, QIODevice
+from PySide6.QtUiTools import QUiLoader
+from PySide6.QtWidgets import QMainWindow
 
 
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
+
+        ui_path = Path(__file__).with_name("test.ui")
+        ui_file = QFile(str(ui_path))
+        if not ui_file.open(QIODevice.OpenModeFlag.ReadOnly):
+            raise RuntimeError(f"Unable to open UI file: {ui_path}")
+
+        loader = QUiLoader()
+        try:
+            loaded_window = loader.load(ui_file)
+        finally:
+            ui_file.close()
+
+        if loaded_window is None:
+            raise RuntimeError(f"Unable to load UI file: {loader.errorString()}")
+
         self.setWindowTitle("GPTpython")
-        self.label = QLabel("Hello World!")
-        self.setCentralWidget(self.label)
+        self.resize(loaded_window.size())
+        self.setCentralWidget(loaded_window.takeCentralWidget())
+        self.setMenuBar(loaded_window.menuBar())
+        self.setStatusBar(loaded_window.statusBar())
