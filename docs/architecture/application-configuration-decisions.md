@@ -10,8 +10,8 @@ Ce document consigne les décisions de conception et les réserves identifiées 
 
 La configuration est volontairement répartie en deux niveaux :
 
-- `gptpython.core.configuration.ApplicationConfig définit la structure générique utilisable par le socle ;
-- `gptpython.config.APP_CONFIG fournit les valeurs propres à GPTpython.
+- `gptpython.core.configuration.ApplicationConfig` définit la structure générique utilisable par le socle ;
+- `gptpython.config.APP_CONFIG` fournit les valeurs propres à GPTpython.
 
 Le package `core` ne doit pas dépendre de l'identité de GPTpython. Les valeurs concrètes d'une application restent donc hors de `core` et sont injectées depuis le point de composition de l'application.
 
