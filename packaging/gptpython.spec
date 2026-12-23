@@ -5,7 +5,7 @@ from pathlib import Path
 project_root = Path(SPECPATH).parent
 src_path = project_root / "src"
 entry_point = src_path / "gptpython" / "__main__.py"
-ui_file = src_path / "gptpython" / "ui" / "test.ui"
+ui_file = src_path / "gptpython" / "ui" / "main_window.ui"
 
 if not entry_point.exists():
     raise FileNotFoundError(f"PyInstaller entry point not found: {entry_point}")
