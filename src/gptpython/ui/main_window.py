@@ -14,7 +14,7 @@ class MainWindow(QMainWindow):
     def __init__(self, config: ApplicationConfig = APP_CONFIG) -> None:
         super().__init__()
 
-        ui_path = Path(__file__).with_name("test.ui")
+        ui_path = Path(__file__).with_name("main_window.ui")
         ui_file = QFile(str(ui_path))
         if not ui_file.open(QIODevice.OpenModeFlag.ReadOnly):
             raise RuntimeError(f"Unable to open UI file: {ui_path}")
