@@ -1,10 +1,16 @@
 # GPTpython
 
-Projet Python expérimental.
+Projet Python/Qt servant de socle technique réutilisable pour créer des applications de bureau.
 
 ## Version
 
 0.2.0
+
+## Utiliser ce dépôt comme modèle
+
+Ce dépôt peut servir de point de départ à un nouveau projet GitHub. Après création du dépôt dérivé, suivre le [guide de création d'une nouvelle application](docs/creating-new-project.md) pour personnaliser son identité, son interface, son packaging et ses workflows.
+
+Le socle fournit les mécanismes techniques ; chaque application définit ses fonctionnalités et son comportement métier.
 
 ## Démarrage rapide
 
@@ -38,6 +44,8 @@ gptpython
 
 ## Documentation
 
+- [Créer une application à partir du modèle](docs/creating-new-project.md)
+- [Architecture du socle commun](docs/architecture/shared-foundation.md)
 - [Installation](docs/installation.md)
 - [Guide Windows](docs/windows.md)
 - [Installation Windows](docs/windows-installation.md)
@@ -57,7 +65,3 @@ Le projet suit :
 ```bash
 pytest
 ```
-
-## Application
-
-Capture d'écran à venir lorsque l'interface Qt sera stabilisée.
