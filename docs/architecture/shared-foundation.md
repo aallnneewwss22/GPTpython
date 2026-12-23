@@ -79,7 +79,7 @@ Le socle doit assurer :
 
 Les interfaces propres à chaque application resteront dans son propre projet.
 
-Le fichier actuellement nommé `test.ui` devra être renommé en `main_window.ui`, puisqu'il est désormais destiné à constituer l'interface principale de l'application.
+Le fichier d'interface principal est nommé `main_window.ui`, afin que son nom reflète explicitement son rôle dans l'application.
 
 ### 3.4. Configuration
 
@@ -419,15 +419,15 @@ Objectif :
 
 Résultat attendu : une application dont l'identité peut être modifiée sans toucher aux mécanismes du socle.
 
-### PR44 — Stabiliser les ressources Qt Designer
+### PR44 — Stabiliser les ressources Qt Designer (réalisée)
 
 Objectif :
-- renommer `test.ui` en `main_window.ui` ;
+- utiliser le nom explicite `main_window.ui` pour l'interface principale ;
 - organiser les ressources graphiques ;
 - stabiliser le chargement des interfaces ;
 - vérifier le packaging des fichiers `.ui`.
 
-Résultat attendu : une organisation Qt propre et adaptée à un projet réutilisable.
+Résultat obtenu : le chargement runtime et la spécification PyInstaller utilisent désormais le même nom de ressource `main_window.ui`, dont la couverture est assurée par les tests de fenêtre et les workflows de packaging.
 
 ### PR45 — Organiser les tests
 
