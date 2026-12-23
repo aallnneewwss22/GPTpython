@@ -47,7 +47,7 @@ python -m PyInstaller --noconfirm --clean packaging/gptpython.spec
 Le résultat attendu est `dist/GPTpython.exe`. Compiler ensuite l'installeur :
 
 ```powershell
-iscc /DAppVersion=0.1.0 installer/GPTpython.iss
+iscc /DAppVersion=0.2.0 installer/GPTpython.iss
 ```
 
 Le résultat est généré dans `Output/GPTpython-installer.exe`.
