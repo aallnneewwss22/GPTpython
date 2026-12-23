@@ -1,10 +1,9 @@
-from PySide6.QtWidgets import QApplication
+"""GPTpython application composition and entry point."""
 
+from gptpython.core.application import run_application
 from gptpython.ui.main_window import MainWindow
 
 
 def run() -> int:
-    app = QApplication([])
-    window = MainWindow()
-    window.show()
-    return app.exec()
+    """Start GPTpython with its application-specific main window."""
+    return run_application(MainWindow)
